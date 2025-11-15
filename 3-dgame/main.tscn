@@ -1,0 +1,59 @@
+[gd_scene load_steps=8 format=3 uid="uid://bwd0w0563eoay"]
+
+[ext_resource type="PackedScene" uid="uid://dxq7m6dostewg" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://crckadhp5mla3" path="res://moneda.tscn" id="2_0xm2m"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
+sky_top_color = Color(0.2577312, 0.4522031, 0.71307594, 1)
+sky_horizon_color = Color(0.6166198, 0.65748787, 0.713706, 1)
+ground_horizon_color = Color(0.6166198, 0.65748787, 0.713706, 1)
+
+[sub_resource type="Sky" id="Sky_0xm2m"]
+sky_material = SubResource("ProceduralSkyMaterial_ig7tw")
+
+[sub_resource type="Environment" id="Environment_h2yge"]
+background_mode = 2
+sky = SubResource("Sky_0xm2m")
+tonemap_mode = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
+size = Vector3(10, 0.3, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
+size = Vector3(10, 0.3, 3)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_h2yge")
+
+[node name="platform" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7dm0k")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="platform"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="platform/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052001953, 0, 0)
+shape = SubResource("BoxShape3D_ig7tw")
+
+[node name="Player" parent="." instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76434827, 1.9587009, -0.4193766)
+
+[node name="platform2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.776469, -0.29747486, -0.17463446)
+mesh = SubResource("BoxMesh_7dm0k")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="platform2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="platform2/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052001953, 0, 0)
+shape = SubResource("BoxShape3D_ig7tw")
+
+[node name="Moneda" parent="." instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 0.9985545, 0.05374768, 0, -0.05374768, 0.9985545, 1.7396622, 0.8157295, 0)
+
+[node name="Moneda2" parent="." instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 0.9985545, 0.05374768, 0, -0.05374768, 0.9985545, -3.587533, 0.8157295, 0)
+
+[node name="Moneda3" parent="." instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 0.9985545, 0.05374768, 0, -0.05374768, 0.9985545, 9.855522, 0.8157295, 0)
